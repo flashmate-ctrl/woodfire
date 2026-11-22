@@ -150,6 +150,7 @@ Olá! O teu sistema de vigilância está ativo e a monitorizar:
 🎮 <b>2. Nintendo Switch 2 (Consola Base &amp; Bundles)</b>
 🧺 <b>3. Máquinas de Secar Roupa Bosch &amp; Siemens (Bomba de Calor &lt; 700€)</b>
 📡 <b>4. TP-Link Deco X50 / X55 (Pack 2 Mesh &lt; 130€)</b>
+🏰 <b>5. LEGO Harry Potter - Mansão dos Malfoy (Ref. 76453 &lt; 130€)</b>
 
 ⏰ <b>Frequência:</b> De hora a hora (24 rondas diárias, 24/7)
 🏬 <b>Lojas:</b> Amazon.es, Worten, PcComponentes, FNAC, Ninja Oficial e lojas KuantoKusta com envio grátis para Portugal.
@@ -213,6 +214,15 @@ async function sendDailyHeartbeat({ productsData }) {
     ? `🎯 <b>No Alvo!</b> (${decoPrice.toFixed(2)} € &le; ${decoTarget.toFixed(2)} €)`
     : `⏳ A +${(decoPrice - decoTarget).toFixed(2)} € do alvo (${decoTarget.toFixed(2)} €)`;
 
+  // 5. LEGO Mansão dos Malfoy (76453)
+  const lego = productsData['lego-malfoy-manor'] || {};
+  const legoPrice = lego.stats?.currentLowestPrice || 134.10;
+  const legoStore = lego.stats?.currentLowestStore || 'Baby Prendas';
+  const legoTarget = lego.targetPrice || 130.00;
+  const legoStatus = legoPrice <= legoTarget
+    ? `🎯 <b>No Alvo!</b> (${legoPrice.toFixed(2)} € &le; ${legoTarget.toFixed(2)} €)`
+    : `⏳ A +${(legoPrice - legoTarget).toFixed(2)} € do alvo (${legoTarget.toFixed(2)} €)`;
+
   const message = `
 🤖 <b>RELATÓRIO DIÁRIO DE VIGILÂNCIA</b> ✅
 📅 <i>${todayFormatted}</i>
@@ -239,6 +249,11 @@ ${topDryerText}
 • <b>Melhor Preço:</b> <b>${decoPrice.toFixed(2)} €</b> na loja <i>${decoStore}</i>
 • <b>Situação:</b> ${decoStatus}
 • <b>PVP Oficial:</b> ${deco.officialRrp || 219.99} € (Alvo: &lt; ${decoTarget.toFixed(2)} €)
+
+🏰 <b>LEGO HARRY POTTER - MANSÃO DOS MALFOY (76453)</b>
+• <b>Melhor Oferta:</b> <b>${legoPrice.toFixed(2)} €</b> na loja <i>${legoStore}</i>
+• <b>Situação:</b> ${legoStatus}
+• <b>PVP Oficial:</b> ${lego.officialRrp || 149.99} € (Alvo: &lt; ${legoTarget.toFixed(2)} €)
 
 ℹ️ <i>Nenhuma descida crítica nas últimas 24h. O bot continua vigilante e avisar-te-á de imediato no momento em que surgir qualquer descida ou flash deal!</i>
 

@@ -207,6 +207,14 @@ async function loadAllProducts(silent = false) {
       if (el) el.innerHTML = `${deco.currentLowestPrice.toFixed(2)} € <small class="${isTarget ? 'text-green' : 'text-cyan'}">${isTarget ? '🎯 No Alvo (&le;130€)' : '⏳ Alvo: <130€'}</small>`;
     }
 
+    const lego = allProducts.find(p => p.id === 'lego-malfoy-manor');
+    if (lego) {
+      const el = document.getElementById('ovPrice_lego');
+      const targetVal = lego.targetPrice || 130.00;
+      const isTarget = lego.currentLowestPrice <= targetVal;
+      if (el) el.innerHTML = `${lego.currentLowestPrice.toFixed(2)} € <small class="${isTarget ? 'text-green' : 'text-cyan'}">${isTarget ? '🎯 No Alvo (&le;130€)' : '⏳ Alvo: <130€'}</small>`;
+    }
+
     // Also fetch outlet stats for the 4th tab pill
     try {
       const outRes = await fetch('/api/outlet');
@@ -342,6 +350,23 @@ function setupProductHero(productId) {
     tableSubTitle.textContent = 'Modelos Bosch Série 8 e Siemens iQ700/800 (≥ 9Kg) com Bomba de Calor e entrega em Portugal';
     chartSubTitle.textContent = 'Histórico de preços de secadores Bosch Série 8 e Siemens (≥ 9Kg) abaixo de 700€';
     chartFooterText.innerHTML = '<strong>Critérios Estritos:</strong> Exclusivamente <strong>Bosch Série 8</strong> ou <strong>Siemens equivalente (iQ700 / iQ800)</strong>, capacidade <strong>mínima de 9 Kg</strong> e preço <strong>inferior a 700 €</strong>.';
+  } else if (productId === 'lego-malfoy-manor') {
+    headerProductBadge.textContent = 'LEGO HARRY POTTER';
+    headerProductSub.textContent = 'LEGO 76453 Mansão dos Malfoy • Radar Especializado';
+    productCategory.textContent = 'BRINQUEDOS & COLECIONISMO • LEGO HARRY POTTER (1601 PEÇAS)';
+    productTitle.innerHTML = 'LEGO HARRY POTTER <span>MANSÃO DOS MALFOY (76453)</span>';
+    productDesc.textContent = 'Vigilância alargada do icónico set LEGO 76453 Mansão dos Malfoy em lojas especializadas de brinquedos, grandes superfícies (Worten, El Corte Inglés, Fnac) e Amazon.es, com teto de compra definido nos 130 €.';
+    productImage.src = 'https://s1.kuantokusta.pt/img_upload/produtos_brinquedos/11523687_3_lego-harry-potter-mansao-dos-malfoy-76453.jpg';
+    productTechTags.innerHTML = `
+      <span class="tech-tag tech-flame"><i class="fa-solid fa-cube"></i> 1601 Peças</span>
+      <span class="tech-tag tech-wifi"><i class="fa-solid fa-users"></i> 9 Minifiguras</span>
+      <span class="tech-tag tech-probe"><i class="fa-solid fa-bullseye"></i> Alvo &lt; 130 €</span>
+    `;
+    statHistLabel.textContent = 'Melhor Preço Registado';
+    statTargetLabel.textContent = 'PREÇO ALVO / PVP';
+    tableSubTitle.textContent = 'Lojas especializadas de brinquedos, grandes superfícies e Amazon com envio para Portugal';
+    chartSubTitle.textContent = 'Evolução de preços do set LEGO Harry Potter Mansão dos Malfoy (76453) em Portugal';
+    chartFooterText.innerHTML = '<strong>Análise LEGO 76453:</strong> O PVP oficial é de <strong>149,99 €</strong>. Atualmente a loja Baby Prendas apresenta o melhor valor a <strong>134,10 €</strong> (a apenas 4,10 € do alvo de 130 €). Em períodos promocionais (Black Friday/Natal), retalhistas e a Amazon costumam aplicar descontos entre 15% e 25%.';
   }
 }
 
@@ -375,6 +400,13 @@ function setupFilterTabs(productId) {
       <button class="tab-btn active" data-filter="all">Todas as Ofertas (<span id="countAll">0</span>)</button>
       <button class="tab-btn" data-filter="x50"><i class="fa-solid fa-wifi"></i> Deco X50 (<span id="countX50">0</span>)</button>
       <button class="tab-btn" data-filter="x55"><i class="fa-solid fa-tower-broadcast"></i> Deco X55 (<span id="countX55">0</span>)</button>
+      <button class="tab-btn" data-filter="free"><i class="fa-solid fa-truck-fast"></i> Portes Grátis (<span id="countFree">0</span>)</button>
+    `;
+  } else if (productId === 'lego-malfoy-manor') {
+    tabsHtml = `
+      <button class="tab-btn active" data-filter="all">Todas as Lojas (<span id="countAll">0</span>)</button>
+      <button class="tab-btn" data-filter="specialized"><i class="fa-solid fa-store"></i> Lojas Especializadas (<span id="countSpecialized">0</span>)</button>
+      <button class="tab-btn" data-filter="retail"><i class="fa-solid fa-building"></i> Grandes Retalhistas / Oficiais (<span id="countRetail">0</span>)</button>
       <button class="tab-btn" data-filter="free"><i class="fa-solid fa-truck-fast"></i> Portes Grátis (<span id="countFree">0</span>)</button>
     `;
   }
@@ -510,6 +542,18 @@ function updateVerdictBanner(productId, stats) {
       verdictBox.style.borderColor = 'rgba(59, 130, 246, 0.4)';
       verdictBox.style.background = 'rgba(59, 130, 246, 0.08)';
     }
+  } else if (productId === 'lego-malfoy-manor') {
+    if (lowest <= 130) {
+      verdictTitle.textContent = '🔥 ALVO ATINGIDO: LEGO MANSÃO MALFOY < 130€!';
+      verdictDesc.textContent = `O preço do set LEGO 76453 baixou para ${lowest.toFixed(2)} € (alvo < 130 €)! Excelente oportunidade para adquirir este set de colecionador com 1601 peças e 9 minifiguras.`;
+      verdictBox.style.borderColor = 'rgba(0, 229, 255, 0.4)';
+      verdictBox.style.background = 'rgba(0, 229, 255, 0.08)';
+    } else {
+      verdictTitle.textContent = '⏳ LEGO 76453 SOB VIGILÂNCIA DE PREÇO';
+      verdictDesc.textContent = `Melhor cotação atual: ${lowest.toFixed(2)} € (${stats.currentLowestStore || 'Baby Prendas'}), a apenas +${(lowest - 130).toFixed(2)} € do alvo de 130 €. O bot avisar-te-á no Telegram assim que surgir uma campanha ou descida!`;
+      verdictBox.style.borderColor = 'rgba(234, 179, 8, 0.4)';
+      verdictBox.style.background = 'rgba(234, 179, 8, 0.08)';
+    }
   }
 }
 
@@ -522,6 +566,8 @@ function renderStoresTable() {
   const count5tbEl = document.getElementById('count5tb');
   const count4tbEl = document.getElementById('count4tb');
   const count6tbPlusEl = document.getElementById('count6tbPlus');
+  const countSpecializedEl = document.getElementById('countSpecialized');
+  const countRetailEl = document.getElementById('countRetail');
   const freeShippingCount = currentStores.filter(s => s.isFreeShipping).length;
 
   if (countAllEl) countAllEl.textContent = currentStores.length;
@@ -531,12 +577,18 @@ function renderStoresTable() {
   if (count5tbEl) count5tbEl.textContent = currentStores.filter(s => s.variantType === '5tb' || s.capacity === 5).length;
   if (count4tbEl) count4tbEl.textContent = currentStores.filter(s => s.variantType === '4tb' || s.capacity === 4).length;
   if (count6tbPlusEl) count6tbPlusEl.textContent = currentStores.filter(s => s.variantType === '6tb_plus' || (s.capacity && s.capacity >= 6)).length;
+  if (countSpecializedEl) countSpecializedEl.textContent = currentStores.filter(s => s.categoryType === 'specialized').length;
+  if (countRetailEl) countRetailEl.textContent = currentStores.filter(s => s.categoryType === 'retail' || s.categoryType === 'official' || s.categoryType === 'marketplace').length;
 
   let displayList = [...currentStores];
 
   // Apply active filter
   if (activeFilter === 'free') {
     displayList = displayList.filter(s => s.isFreeShipping);
+  } else if (activeFilter === 'specialized') {
+    displayList = displayList.filter(s => s.categoryType === 'specialized');
+  } else if (activeFilter === 'retail') {
+    displayList = displayList.filter(s => s.categoryType === 'retail' || s.categoryType === 'official' || s.categoryType === 'marketplace');
   } else if (activeFilter === '5tb') {
     displayList = displayList.filter(s => s.variantType === '5tb' || s.capacity === 5);
   } else if (activeFilter === '4tb') {
@@ -604,6 +656,12 @@ function renderStoresTable() {
     } else if (store.variantType === '6tb_plus' || (store.capacity && store.capacity >= 6)) {
       const tbMetric = store.pricePerTb ? ` (${store.pricePerTb.toFixed(2)} €/TB)` : '';
       variantBadgeHtml = `<span class="variant-tag" style="background:rgba(168,85,247,0.15); color:#c084fc; border:1px solid rgba(168,85,247,0.3);"><i class="fa-solid fa-server"></i> ${store.capacity || '6+'} TB${tbMetric}</span>`;
+    } else if (store.categoryType === 'specialized') {
+      variantBadgeHtml = `<span class="variant-tag" style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.3);"><i class="fa-solid fa-puzzle-piece"></i> Loja Especializada</span>`;
+    } else if (store.categoryType === 'official') {
+      variantBadgeHtml = `<span class="variant-tag" style="background:rgba(239,68,68,0.15); color:#f87171; border:1px solid rgba(239,68,68,0.3);"><i class="fa-solid fa-certificate"></i> Loja Oficial LEGO</span>`;
+    } else if (store.categoryType === 'retail' || store.categoryType === 'marketplace') {
+      variantBadgeHtml = `<span class="variant-tag" style="background:rgba(59,130,246,0.15); color:#60a5fa; border:1px solid rgba(59,130,246,0.3);"><i class="fa-solid fa-building"></i> Grande Retalhista</span>`;
     }
 
     // Energy Rating Badge (Dryers)
@@ -898,7 +956,8 @@ async function loadLogs() {
             Discos: <strong class="text-cyan">${(c.disksLowest || c.ninjaLowest) ? (c.disksLowest || c.ninjaLowest).toFixed(2) + ' €' : '--'}</strong> | 
             Switch 2: <strong class="text-cyan">${c.switchLowest ? c.switchLowest.toFixed(2) + ' €' : '--'}</strong> | 
             Secador: <strong class="text-cyan">${c.dryerLowest ? c.dryerLowest.toFixed(2) + ' €' : '--'}</strong> | 
-            Deco: <strong class="text-cyan">${c.decoLowest ? c.decoLowest.toFixed(2) + ' €' : '--'}</strong>
+            Deco: <strong class="text-cyan">${c.decoLowest ? c.decoLowest.toFixed(2) + ' €' : '--'}</strong> | 
+            LEGO: <strong class="text-cyan">${c.legoLowest ? c.legoLowest.toFixed(2) + ' €' : '--'}</strong>
           </div>
         </li>
       `).join('');

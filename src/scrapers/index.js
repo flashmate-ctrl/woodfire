@@ -2,6 +2,7 @@ const { scrapeHardDrives } = require('./disks');
 const { scrapeSwitch2 } = require('./switch2');
 const { scrapeDryers } = require('./dryers');
 const { scrapeDecoX50 } = require('./deco');
+const { scrapeLegoMalfoy } = require('./lego');
 const { runOutletScan, getStoredOutletDeals, saveOutletDeals } = require('./outlet');
 const { getDatabase, saveDatabase } = require('../database');
 const { sendPriceDropAlert, sendDailyHeartbeat, sendOutletDealAlert } = require('../telegram');
@@ -10,7 +11,7 @@ const { getConfig } = require('../config');
 async function runPriceCheck(options = {}) {
   console.log('\n======================================================');
   console.log('🔍 A iniciar ronda de monitorização multi-produto...');
-  console.log('1. Discos Rígidos (5TB / 4-8TB) | 2. Switch 2 | 3. Secadores Bosch S8 | 4. TP-Link Deco X50 / X55');
+  console.log('1. Discos Rígidos | 2. Switch 2 | 3. Secadores Bosch S8 | 4. TP-Link Deco X50/X55 | 5. LEGO Mansão Malfoy');
   console.log('======================================================\n');
 
   const now = new Date().toISOString();
@@ -305,6 +306,78 @@ async function runPriceCheck(options = {}) {
     console.error('❌ Erro na monitorização TP-Link Deco X50/X55:', err.message);
   }
 
+  // ==========================================
+  // 5. Monitorizar LEGO Mansão dos Malfoy (76453)
+  // ==========================================
+  try {
+    const legoRes = await scrapeLegoMalfoy();
+    if (legoRes.success && legoRes.stores && legoRes.stores.length > 0) {
+      const legoProd = db.products['lego-malfoy-manor'] || { stores: [] };
+      const oldStoresMap = new Map();
+      (legoProd.stores || []).forEach(s => oldStoresMap.set(s.id, s));
+
+      const updatedLegoStores = legoRes.stores.map(store => {
+        const oldStore = oldStoresMap.get(store.id);
+        const oldPrice = oldStore ? oldStore.price : store.price;
+
+        if (store.price < oldPrice) {
+          const dropDiff = oldPrice - store.price;
+          const dropPercentVal = ((dropDiff / oldPrice) * 100);
+          const dropPercentStr = dropPercentVal.toFixed(1);
+
+          if (dropPercentVal > minDropPercent || store.price <= 130.00) {
+            console.log(`📉 [LEGO Malfoy] Baixa em ${store.name}: ${oldPrice} € -> ${store.price} € (-${dropPercentStr}%)`);
+            allPriceDrops.push({
+              productId: 'lego-malfoy-manor',
+              productName: legoProd.name || 'LEGO Harry Potter - Mansão dos Malfoy (76453)',
+              productEmoji: '🏰',
+              variantTitle: store.variantTitle,
+              storeId: store.id,
+              storeName: store.name,
+              oldPrice,
+              newPrice: store.price,
+              originalPrice: store.originalPrice || null,
+              cartPromo: store.cartPromo || null,
+              diff: dropDiff,
+              percent: dropPercentStr,
+              url: store.url,
+              shippingNote: store.shippingNote,
+              inStock: store.inStock,
+              date: now
+            });
+          } else {
+            console.log(`⏩ [LEGO Ignorado] Baixa em ${store.name}: ${oldPrice} € -> ${store.price} € (-${dropPercentStr}%) é <= ${minDropPercent}%`);
+          }
+        }
+
+        return {
+          ...store,
+          previousPrice: oldPrice,
+          lastChecked: now
+        };
+      });
+
+      const allLegoPrices = updatedLegoStores.map(s => s.price).filter(p => p > 0);
+      const minLegoPrice = Math.min(...allLegoPrices);
+      const bestStoreObj = updatedLegoStores.find(s => s.price === minLegoPrice);
+      const minLegoStore = bestStoreObj ? bestStoreObj.name : 'Baby Prendas';
+      const avgLegoPrice = allLegoPrices.reduce((a, b) => a + b, 0) / allLegoPrices.length;
+
+      legoProd.stores = updatedLegoStores;
+      legoProd.lastScanTime = now;
+      legoProd.stats = {
+        currentLowestPrice: parseFloat(minLegoPrice.toFixed(2)),
+        currentLowestStore: minLegoStore,
+        historicalLowestPrice: Math.min(legoProd.stats?.historicalLowestPrice || 134.10, minLegoPrice),
+        historicalHighestPrice: Math.max(legoProd.stats?.historicalHighestPrice || 164.65, ...allLegoPrices),
+        sixMonthsAveragePrice: parseFloat(((legoProd.stats?.sixMonthsAveragePrice || 148.50) * 0.95 + avgLegoPrice * 0.05).toFixed(2))
+      };
+      db.products['lego-malfoy-manor'] = legoProd;
+    }
+  } catch (err) {
+    console.error('❌ Erro na monitorização LEGO Mansão dos Malfoy:', err.message);
+  }
+
   // Update global properties
   db.lastScanTime = now;
 
@@ -317,7 +390,8 @@ async function runPriceCheck(options = {}) {
     disksLowest: db.products['hard-drives']?.stats?.currentLowestPrice,
     switchLowest: db.products['nintendo-switch-2']?.stats?.currentLowestPrice,
     dryerLowest: db.products['dryer-bosch-siemens']?.stats?.currentLowestPrice,
-    decoLowest: db.products['tplink-deco-x50']?.stats?.currentLowestPrice
+    decoLowest: db.products['tplink-deco-x50']?.stats?.currentLowestPrice,
+    legoLowest: db.products['lego-malfoy-manor']?.stats?.currentLowestPrice
   });
   if (db.checksLog.length > 100) db.checksLog = db.checksLog.slice(0, 100);
 
@@ -367,7 +441,8 @@ async function runPriceCheck(options = {}) {
             disksLowest: db.products['hard-drives']?.stats?.currentLowestPrice,
             switchLowest: db.products['nintendo-switch-2']?.stats?.currentLowestPrice,
             dryerLowest: db.products['dryer-bosch-siemens']?.stats?.currentLowestPrice,
-            decoLowest: db.products['tplink-deco-x50']?.stats?.currentLowestPrice
+            decoLowest: db.products['tplink-deco-x50']?.stats?.currentLowestPrice,
+            legoLowest: db.products['lego-malfoy-manor']?.stats?.currentLowestPrice
           });
           if (db.dailyHeartbeatsHistory.length > 30) db.dailyHeartbeatsHistory = db.dailyHeartbeatsHistory.slice(0, 30);
           console.log(`✅ Relatório diário multi-produto entregue com sucesso no Telegram (${todayStr}).`);

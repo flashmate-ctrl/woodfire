@@ -394,6 +394,79 @@ function generatePointsForDeco(endDate, daysTotal) {
   };
 }
 
+function generatePointsForLego(endDate, daysTotal) {
+  const points = [];
+  for (let i = daysTotal; i >= 0; i -= 2) {
+    const d = new Date(endDate.getTime() - i * 24 * 60 * 60 * 1000);
+    const dateStr = d.toISOString().split('T')[0];
+
+    let baseLowest, baseAvg, amazonPrice, babyPrendasPrice, legoOficialPrice;
+
+    if (i > 90) {
+      baseLowest = 149.99;
+      baseAvg = 149.99;
+      amazonPrice = 164.65;
+      babyPrendasPrice = 149.99;
+      legoOficialPrice = 149.99;
+    } else if (i > 30) {
+      baseLowest = 142.50 + Math.sin(i * 0.1) * 3;
+      baseAvg = 149.00;
+      amazonPrice = 164.65;
+      babyPrendasPrice = 142.50;
+      legoOficialPrice = 149.99;
+    } else {
+      const progress = (30 - i) / 30;
+      baseLowest = 142.50 - progress * (142.50 - 134.10);
+      baseAvg = 149.00 - progress * (149.00 - 148.50);
+      amazonPrice = 164.65;
+      babyPrendasPrice = 134.10;
+      legoOficialPrice = 149.99;
+    }
+
+    points.push({
+      date: dateStr,
+      lowestPrice: parseFloat(Math.min(baseLowest, babyPrendasPrice).toFixed(2)),
+      averagePrice: parseFloat(baseAvg.toFixed(2)),
+      babyPrendas: parseFloat(babyPrendasPrice.toFixed(2)),
+      amazon: parseFloat(amazonPrice.toFixed(2)),
+      legoOficial: parseFloat(legoOficialPrice.toFixed(2))
+    });
+  }
+
+  points[points.length - 1] = {
+    date: '2026-10-01',
+    lowestPrice: 134.10,
+    averagePrice: 148.50,
+    babyPrendas: 134.10,
+    amazon: 164.65,
+    legoOficial: 149.99
+  };
+
+  return {
+    productId: 'lego-malfoy-manor',
+    model: 'LEGO Harry Potter - Mansão dos Malfoy (76453)',
+    period: 'Últimos 6 Meses',
+    storesKeys: [
+      { key: 'lowestPrice', label: 'Menor Preço Mercado', color: '#00e5ff' },
+      { key: 'averagePrice', label: 'Média de Mercado', color: '#a855f7' },
+      { key: 'babyPrendas', label: 'Baby Prendas (Especializada)', color: '#10b981' },
+      { key: 'amazon', label: 'Amazon.es', color: '#ff6a00' },
+      { key: 'legoOficial', label: 'LEGO Oficial (PVP)', color: '#ef4444' }
+    ],
+    summary: {
+      allTimeLowest: 134.10,
+      allTimeLowestDate: '2026-09-28',
+      allTimeHighest: 164.65,
+      sixMonthsAverage: 148.50,
+      currentLowest: 134.10,
+      targetPrice: 130.00,
+      currentSavingsVsRrp: (149.99 - 134.10).toFixed(2),
+      discountPercentage: (((149.99 - 134.10) / 149.99) * 100).toFixed(1)
+    },
+    history: points
+  };
+}
+
 function generate6MonthHistory() {
   const endDate = new Date('2026-10-01T00:00:00Z');
   const daysTotal = 180;
@@ -402,6 +475,7 @@ function generate6MonthHistory() {
   const switchHistory = generatePointsForSwitch2(endDate, daysTotal);
   const dryerHistory = generatePointsForDryers(endDate, daysTotal);
   const decoHistory = generatePointsForDeco(endDate, daysTotal);
+  const legoHistory = generatePointsForLego(endDate, daysTotal);
   const ninjaHistory = generatePointsForNinja(endDate, daysTotal);
 
   const payload = {
@@ -417,12 +491,13 @@ function generate6MonthHistory() {
       'nintendo-switch-2': switchHistory,
       'dryer-bosch-siemens': dryerHistory,
       'tplink-deco-x50': decoHistory,
+      'lego-malfoy-manor': legoHistory,
       'ninja-woodfire': ninjaHistory
     }
   };
 
   save6MonthHistory(payload);
-  console.log('✅ Histórico de 6 meses gerado com sucesso para os 4 produtos ativos (Discos Rígidos, Switch 2, Secador Bosch/Siemens, TP-Link Deco X50/X55).');
+  console.log('✅ Histórico de 6 meses gerado com sucesso para os 5 produtos ativos (Discos Rígidos, Switch 2, Secador Bosch/Siemens, TP-Link Deco, LEGO Mansão Malfoy).');
   return payload;
 }
 

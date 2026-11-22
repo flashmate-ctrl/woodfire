@@ -95,6 +95,10 @@ app.get('/api/prices', (req, res) => {
       if (v === 'x50' || v === 'x55') {
         stores = stores.filter(s => s.variantType === v || s.model === v.toUpperCase());
       }
+    } else if (productId === 'lego-malfoy-manor') {
+      if (v === 'specialized' || v === 'retail' || v === 'official') {
+        stores = stores.filter(s => s.categoryType === v);
+      }
     }
   }
 

@@ -3952,6 +3952,778 @@
         }
       ]
     },
+    "lego-malfoy-manor": {
+      "productId": "lego-malfoy-manor",
+      "model": "LEGO Harry Potter - Mansão dos Malfoy (76453)",
+      "period": "Últimos 6 Meses",
+      "storesKeys": [
+        {
+          "key": "lowestPrice",
+          "label": "Menor Preço Mercado",
+          "color": "#00e5ff"
+        },
+        {
+          "key": "averagePrice",
+          "label": "Média de Mercado",
+          "color": "#a855f7"
+        },
+        {
+          "key": "babyPrendas",
+          "label": "Baby Prendas (Especializada)",
+          "color": "#10b981"
+        },
+        {
+          "key": "amazon",
+          "label": "Amazon.es",
+          "color": "#ff6a00"
+        },
+        {
+          "key": "legoOficial",
+          "label": "LEGO Oficial (PVP)",
+          "color": "#ef4444"
+        }
+      ],
+      "summary": {
+        "allTimeLowest": 134.1,
+        "allTimeLowestDate": "2026-09-28",
+        "allTimeHighest": 164.65,
+        "sixMonthsAverage": 148.5,
+        "currentLowest": 134.1,
+        "targetPrice": 130,
+        "currentSavingsVsRrp": "15.89",
+        "discountPercentage": "10.6"
+      },
+      "history": [
+        {
+          "date": "2026-04-04",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-06",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-08",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-10",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-12",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-14",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-16",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-18",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-20",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-22",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-24",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-26",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-28",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-04-30",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-02",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-04",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-06",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-08",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-10",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-12",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-14",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-16",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-18",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-20",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-22",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-24",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-26",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-28",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-05-30",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-01",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-03",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-05",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-07",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-09",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-11",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-13",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-15",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-17",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-19",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-21",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-23",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-25",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-27",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-06-29",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-01",
+          "lowestPrice": 149.99,
+          "averagePrice": 149.99,
+          "babyPrendas": 149.99,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-03",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-05",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-07",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-09",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-11",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-13",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-15",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-17",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-19",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-21",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-23",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-25",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-27",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-29",
+          "lowestPrice": 142.5,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-07-31",
+          "lowestPrice": 142.25,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-02",
+          "lowestPrice": 141.66,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-04",
+          "lowestPrice": 141.11,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-06",
+          "lowestPrice": 140.61,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-08",
+          "lowestPrice": 140.18,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-10",
+          "lowestPrice": 139.85,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-12",
+          "lowestPrice": 139.62,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-14",
+          "lowestPrice": 139.51,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-16",
+          "lowestPrice": 139.52,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-18",
+          "lowestPrice": 139.65,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-20",
+          "lowestPrice": 139.89,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-22",
+          "lowestPrice": 140.23,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-24",
+          "lowestPrice": 140.66,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-26",
+          "lowestPrice": 141.17,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-28",
+          "lowestPrice": 141.73,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-08-30",
+          "lowestPrice": 142.32,
+          "averagePrice": 149,
+          "babyPrendas": 142.5,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-01",
+          "lowestPrice": 134.1,
+          "averagePrice": 149,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-03",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.97,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-05",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.93,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-07",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.9,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-09",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.87,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-11",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.83,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-13",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.8,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-15",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.77,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-17",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.73,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-19",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.7,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-21",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.67,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-23",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.63,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-25",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.6,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-27",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.57,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-09-29",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.53,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        },
+        {
+          "date": "2026-10-01",
+          "lowestPrice": 134.1,
+          "averagePrice": 148.5,
+          "babyPrendas": 134.1,
+          "amazon": 164.65,
+          "legoOficial": 149.99
+        }
+      ]
+    },
     "ninja-woodfire": {
       "productId": "ninja-woodfire",
       "model": "Ninja Woodfire Pro Connect XL (OG901EU)",

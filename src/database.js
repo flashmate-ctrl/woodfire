@@ -4,6 +4,7 @@ const { defaultSwitchStores } = require('./scrapers/switch2');
 const { defaultDryerStores } = require('./scrapers/dryers');
 const { defaultDecoStores } = require('./scrapers/deco');
 const { defaultDiskStores } = require('./scrapers/disks');
+const { defaultLegoStores } = require('./scrapers/lego');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const DB_PATH = path.join(DATA_DIR, 'database.json');
@@ -242,6 +243,41 @@ function buildInitialProducts() {
         historicalLowestPrice: 149.99,
         historicalHighestPrice: 219.99,
         sixMonthsAveragePrice: 178.50
+      },
+      lastScanTime: null
+    },
+    'lego-malfoy-manor': {
+      id: 'lego-malfoy-manor',
+      name: 'LEGO Harry Potter - Mansão dos Malfoy (76453)',
+      shortName: 'LEGO Mansão Malfoy (76453)',
+      badge: 'LEGO HARRY POTTER',
+      emoji: '🏰',
+      icon: 'fa-solid fa-dungeon',
+      category: 'Brinquedos & Colecionismo • LEGO Harry Potter (1601 Peças)',
+      targetPrice: 130.00,
+      officialRrp: 149.99,
+      imageUrl: 'https://s1.kuantokusta.pt/img_upload/produtos_brinquedos/11523687_3_lego-harry-potter-mansao-dos-malfoy-76453.jpg',
+      description: 'Edifício de colecionador LEGO Harry Potter 76453 com 1601 peças e 9 minifiguras (Harry, Voldemort, Dobby, Narcissa, Bellatrix, Draco, Lúcio, etc.). Vigilância alargada em lojas especializadas de brinquedos, retalhistas oficiais e marketplaces com teto de 130 €.',
+      specs: [
+        '1.601 peças com interior detalhado (sala de estar, quarto do Draco, sótão e cave com cela)',
+        '9 Minifiguras: Harry Potter, Voldemort, Dobby, Narcissa Malfoy, Bellatrix Lestrange, Draco, Lúcio, Hermione, Ron e figura da Nagini',
+        'Função cénica interativa de queda do candelabro e entrada imponente',
+        'Preço de Venda Recomendado Oficial (PVP): 149,99 €',
+        'Preço-Alvo Definido: < 130,00 € (com portes grátis para Portugal)'
+      ],
+      filterVariants: [
+        { id: 'all', label: 'Todas as Lojas' },
+        { id: 'specialized', label: 'Lojas Especializadas de Brinquedos' },
+        { id: 'retail', label: 'Grandes Superfícies / Oficiais' },
+        { id: 'free', label: 'Portes Grátis' }
+      ],
+      stores: defaultLegoStores,
+      stats: {
+        currentLowestPrice: 134.10,
+        currentLowestStore: 'Baby Prendas',
+        historicalLowestPrice: 134.10,
+        historicalHighestPrice: 164.65,
+        sixMonthsAveragePrice: 148.50
       },
       lastScanTime: null
     }
