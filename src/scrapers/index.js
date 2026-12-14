@@ -35,14 +35,21 @@ async function runPriceCheck(options = {}) {
       const updatedDiskStores = diskRes.stores.map(store => {
         const oldStore = oldStoresMap.get(store.id);
         const oldPrice = oldStore ? oldStore.price : store.price;
+        const pricePerTb = store.pricePerTb || (store.capacity ? parseFloat((store.price / store.capacity).toFixed(2)) : 999);
+        const promoDiscount = store.cartPromo?.discountPercent ? parseFloat(store.cartPromo.discountPercent) : 0;
+        let dropPercentVal = 0;
 
         if (store.price < oldPrice) {
           const dropDiff = oldPrice - store.price;
-          const dropPercentVal = ((dropDiff / oldPrice) * 100);
+          dropPercentVal = ((dropDiff / oldPrice) * 100);
           const dropPercentStr = dropPercentVal.toFixed(1);
 
-          if (dropPercentVal > minDropPercent) {
-            console.log(`📉 [Disco Rígido] Baixa em ${store.name} (${store.variantTitle}): ${oldPrice} € -> ${store.price} € (-${dropPercentStr}%)`);
+          const isUnder31PerTb = pricePerTb < 31.0;
+          const isOver20Promo = dropPercentVal > 20.0 || promoDiscount > 20.0;
+          const qualifiesForAlert = (isUnder31PerTb && dropPercentVal > minDropPercent) || isOver20Promo;
+
+          if (qualifiesForAlert) {
+            console.log(`📉 [Disco Rígido] Baixa qualificada em ${store.name} (${store.variantTitle}): ${oldPrice} € -> ${store.price} € (-${dropPercentStr}%, ${pricePerTb.toFixed(2)} €/TB)`);
             allPriceDrops.push({
               productId: 'hard-drives',
               productName: diskProd.name || 'Discos Rígidos (5TB / 4-8TB)',
@@ -62,12 +69,17 @@ async function runPriceCheck(options = {}) {
               date: now
             });
           } else {
-            console.log(`⏩ [Disco Ignorado] Baixa em ${store.name}: ${oldPrice} € -> ${store.price} € (-${dropPercentStr}%) é <= ${minDropPercent}%`);
+            console.log(`⏩ [Disco Filtrado] ${store.name}: ${oldPrice} € -> ${store.price} € (-${dropPercentStr}%, ${pricePerTb.toFixed(2)} €/TB) não cumpre (< 31 €/TB ou > 20%)`);
           }
         }
 
+        const qualifiesDealFilter = pricePerTb < 31.0 || dropPercentVal > 20.0 || promoDiscount > 20.0;
+
         return {
           ...store,
+          pricePerTb,
+          dropPercent: dropPercentVal > 0 ? parseFloat(dropPercentVal.toFixed(1)) : 0,
+          qualifiesDealFilter,
           previousPrice: oldPrice,
           lastChecked: now
         };

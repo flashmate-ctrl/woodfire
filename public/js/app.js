@@ -295,7 +295,7 @@ function setupProductHero(productId) {
     `;
     statHistLabel.textContent = 'Melhor Preço Registado';
     statTargetLabel.textContent = 'PREÇO ALVO 5TB';
-    tableSubTitle.textContent = 'WD My Passport, Elements, Seagate Expansion/Basic, One Touch, Toshiba em Amazon.es, Worten e KuantoKusta';
+    tableSubTitle.textContent = 'Filtro ativo: apenas ofertas < 31 €/TB ou com promoção/baixa > 20% (WD, Seagate, Toshiba)';
     chartSubTitle.textContent = 'Evolução de preços de discos rígidos externos em Portugal';
     chartFooterText.innerHTML = '<strong>Análise Armazenamento:</strong> Discos de 5TB costumam rondar os <strong>160 € a 190 €</strong> (~33 € a 38 € / TB). Uma excelente promoção situa-se abaixo dos <strong>120 € (< 24 €/TB)</strong>.';
   } else if (productId === 'nintendo-switch-2') {
@@ -375,11 +375,12 @@ function setupFilterTabs(productId) {
   let tabsHtml = '';
   if (productId === 'hard-drives') {
     tabsHtml = `
-      <button class="tab-btn active" data-filter="all">Todas as Ofertas (<span id="countAll">0</span>)</button>
+      <button class="tab-btn active" data-filter="all">Qualificadas (&lt;31€/TB ou &gt;20%) (<span id="countAll">0</span>)</button>
       <button class="tab-btn" data-filter="5tb"><i class="fa-solid fa-hard-drive"></i> Foco 5 TB (<span id="count5tb">0</span>)</button>
       <button class="tab-btn" data-filter="4tb"><i class="fa-solid fa-database"></i> 4 TB (<span id="count4tb">0</span>)</button>
       <button class="tab-btn" data-filter="6tb_plus"><i class="fa-solid fa-server"></i> 6 TB / 8 TB (<span id="count6tbPlus">0</span>)</button>
       <button class="tab-btn" data-filter="free"><i class="fa-solid fa-truck-fast"></i> Portes Grátis (<span id="countFree">0</span>)</button>
+      <button class="tab-btn" data-filter="unfiltered"><i class="fa-solid fa-eye"></i> Ver Todas (<span id="countUnfiltered">0</span>)</button>
     `;
   } else if (productId === 'nintendo-switch-2') {
     tabsHtml = `
@@ -515,8 +516,8 @@ function updateVerdictBanner(productId, stats) {
       verdictBox.style.borderColor = 'rgba(0, 229, 255, 0.4)';
       verdictBox.style.background = 'rgba(0, 229, 255, 0.08)';
     } else {
-      verdictTitle.textContent = '💾 VIGILÂNCIA DE DISCOS RÍGIDOS EXTERNOS (FOCO 5TB)';
-      verdictDesc.textContent = `Melhor cotação atual: ${lowest.toFixed(2)} € (${stats.currentLowestStore || 'Amazon / KuantoKusta'}). O bot irá disparar um alerta no Telegram assim que surgir uma baixa ou promoção abaixo de 120,00 €.`;
+      verdictTitle.textContent = '💾 VIGILÂNCIA DE DISCOS RÍGIDOS EXTERNOS (FILTRO < 31€/TB OU > 20%)';
+      verdictDesc.textContent = `Melhor cotação atual: ${lowest.toFixed(2)} € (${stats.currentLowestStore || 'Amazon / KuantoKusta'}). Alertas e resultados filtrados apenas para ofertas abaixo de 31,00 €/TB ou com promoção/baixa superior a 20%.`;
       verdictBox.style.borderColor = 'rgba(59, 130, 246, 0.4)';
       verdictBox.style.background = 'rgba(59, 130, 246, 0.08)';
     }
@@ -557,6 +558,14 @@ function updateVerdictBanner(productId, stats) {
   }
 }
 
+// Helper: check if hard-drive offer passes the < 31 €/TB or > 20% drop/promo filter
+function qualifiesDiskDeal(s) {
+  const pricePerTb = s.pricePerTb || (s.capacity ? s.price / s.capacity : 999);
+  const promoDiscount = s.cartPromo?.discountPercent ? parseFloat(s.cartPromo.discountPercent) : 0;
+  const dropPercent = s.dropPercent || 0;
+  return pricePerTb < 31.0 || dropPercent > 20.0 || promoDiscount > 20.0;
+}
+
 // 10. Render Stores Table
 function renderStoresTable() {
   const countAllEl = document.getElementById('countAll');
@@ -566,25 +575,37 @@ function renderStoresTable() {
   const count5tbEl = document.getElementById('count5tb');
   const count4tbEl = document.getElementById('count4tb');
   const count6tbPlusEl = document.getElementById('count6tbPlus');
+  const countUnfilteredEl = document.getElementById('countUnfiltered');
   const countSpecializedEl = document.getElementById('countSpecialized');
   const countRetailEl = document.getElementById('countRetail');
-  const freeShippingCount = currentStores.filter(s => s.isFreeShipping).length;
 
-  if (countAllEl) countAllEl.textContent = currentStores.length;
+  // For hard-drives, base counts on qualifying deals unless unfiltered
+  const baseList = activeProductId === 'hard-drives'
+    ? currentStores.filter(qualifiesDiskDeal)
+    : currentStores;
+
+  const freeShippingCount = baseList.filter(s => s.isFreeShipping).length;
+
+  if (countAllEl) countAllEl.textContent = baseList.length;
   if (countFreeEl) countFreeEl.textContent = freeShippingCount;
+  if (countUnfilteredEl) countUnfilteredEl.textContent = currentStores.length;
   if (countX50El) countX50El.textContent = currentStores.filter(s => s.variantType === 'x50' || s.model === 'X50' || s.variantTitle?.includes('X50')).length;
   if (countX55El) countX55El.textContent = currentStores.filter(s => s.variantType === 'x55' || s.model === 'X55' || s.variantTitle?.includes('X55')).length;
-  if (count5tbEl) count5tbEl.textContent = currentStores.filter(s => s.variantType === '5tb' || s.capacity === 5).length;
-  if (count4tbEl) count4tbEl.textContent = currentStores.filter(s => s.variantType === '4tb' || s.capacity === 4).length;
-  if (count6tbPlusEl) count6tbPlusEl.textContent = currentStores.filter(s => s.variantType === '6tb_plus' || (s.capacity && s.capacity >= 6)).length;
+  if (count5tbEl) count5tbEl.textContent = baseList.filter(s => s.variantType === '5tb' || s.capacity === 5).length;
+  if (count4tbEl) count4tbEl.textContent = baseList.filter(s => s.variantType === '4tb' || s.capacity === 4).length;
+  if (count6tbPlusEl) count6tbPlusEl.textContent = baseList.filter(s => s.variantType === '6tb_plus' || (s.capacity && s.capacity >= 6)).length;
   if (countSpecializedEl) countSpecializedEl.textContent = currentStores.filter(s => s.categoryType === 'specialized').length;
   if (countRetailEl) countRetailEl.textContent = currentStores.filter(s => s.categoryType === 'retail' || s.categoryType === 'official' || s.categoryType === 'marketplace').length;
 
-  let displayList = [...currentStores];
+  let displayList = (activeProductId === 'hard-drives' && activeFilter !== 'unfiltered')
+    ? [...baseList]
+    : [...currentStores];
 
   // Apply active filter
   if (activeFilter === 'free') {
     displayList = displayList.filter(s => s.isFreeShipping);
+  } else if (activeFilter === 'unfiltered') {
+    // Keep all currentStores
   } else if (activeFilter === 'specialized') {
     displayList = displayList.filter(s => s.categoryType === 'specialized');
   } else if (activeFilter === 'retail') {
@@ -612,7 +633,10 @@ function renderStoresTable() {
   }
 
   if (displayList.length === 0) {
-    storesTableBody.innerHTML = `<tr><td colspan="7" class="text-center py-5">Nenhuma oferta encontrada com o filtro selecionado.</td></tr>`;
+    const emptyMsg = (activeProductId === 'hard-drives' && activeFilter !== 'unfiltered')
+      ? `Nenhuma oferta cumpre atualmente o filtro (&lt; 31 €/TB ou promoção/baixa &gt; 20%). O monitor está a vigiar <strong>${currentStores.length}</strong> ofertas em segundo plano.`
+      : 'Nenhuma oferta encontrada com o filtro selecionado.';
+    storesTableBody.innerHTML = `<tr><td colspan="7" class="text-center py-5">${emptyMsg}</td></tr>`;
     return;
   }
 
